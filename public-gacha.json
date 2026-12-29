@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "notice": "DEMO ONLY: replace with sanitized public-only gacha export",
+  "banners": [
+    {
+      "id": "demo-banner",
+      "name": "【サンプル】テストガチャ",
+      "published": true,
+      "characters": [
+        {
+          "name": "サンプルネコ"
+        },
+        {
+          "name": "サンプルドラゴン"
+        }
+      ]
+    }
+  ]
+}
