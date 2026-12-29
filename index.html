@@ -6,11 +6,11 @@
 .hero{padding:36px;background:linear-gradient(125deg,#17274b,#102a47 55%,#20204a);border-color:#4267a2}.hero h2{font-size:clamp(1.4rem,3vw,2.1rem)}.eyebrow{color:#62e3e7;font-size:.76rem;letter-spacing:.16em;font-weight:800}.tile{transition:transform .15s,border-color .15s}.tile:hover{transform:translateY(-2px);border-color:#6a8ce2}.tile b{font-size:1.07rem}.tile button{font-size:.82rem}.icon{font-size:2rem;margin-bottom:10px}.pet{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:130px;font-size:2.5rem;background:#101c35;border:1px solid #3a507c;border-radius:14px}.pet b{font-size:.9rem}.profile{display:flex;align-items:center;gap:20px;margin:18px 0;padding:16px;border:1px solid #35466d;border-radius:12px}.avatar{display:grid;place-items:center;width:70px;height:70px;border-radius:50%;background:#273b65;font-size:2rem}
 .draw-result{padding:18px;border-radius:12px;border:1px solid #4c689c;background:#0a142a;min-height:65px;font-weight:750}.draw-result.shiny{border-color:#f9cf61;color:#ffe09a}
 </style></head><body>
-<header><div><h1>🎮 TANKGAMES COMMUNITY</h1><span class="badge">GitHub Pages 公開ガチャ読込 STEP 4</span></div><span class="badge">🔒 個人データ・管理者機能は非搭載</span></header>
+<header><div><h1>🎮 TANKGAMES COMMUNITY</h1><span class="badge">GitHub Pages GAS公開ガチャ STEP 5</span></div><span class="badge">🔒 個人データ・管理者機能は非搭載</span></header>
 <main><div class="notice" role="status">機能復元テストです。ガチャはサンプルデータを使うローカル抽選のみ対応。Discordログイン・コイン・保存・同期は未接続です。</div>
 <nav class="nav card" aria-label="ページ切り替え"><button type="button" data-page="home" aria-selected="true">🏠 ホーム</button><button type="button" data-page="gacha" aria-selected="false">🎰 ガチャ</button><button type="button" data-page="profile" aria-selected="false">👤 プロフィール</button><button type="button" data-page="news" aria-selected="false">📢 お知らせ</button></nav>
 <section id="page-home"><div class="hero card"><div class="eyebrow">COMMUNITY PORTAL · STEP 2</div><h2>🎮 TANKGAMES COMMUNITYへようこそ！</h2><p>ガチャ、交流、称号、図鑑を楽しむコミュニティポータル。現在は安全なデザイン確認モードです。</p><button type="button" class="primary" id="test">✅ 動作確認</button><p id="result" aria-live="polite" class="muted"></p></div><div class="grid"><div class="tile"><div class="icon">🎰</div><b>ガチャ</b><p class="muted">通常・ゴールデン・レインボー・シャイニー</p><button data-go="gacha">画面を見る →</button></div><div class="tile"><div class="icon">🏆</div><b>称号・図鑑</b><p class="muted">取得アイテムと称号を確認</p><button data-go="profile">画面を見る →</button></div><div class="tile"><div class="icon">📢</div><b>お知らせ</b><p class="muted">最新情報をまとめて確認</p><button data-go="news">画面を見る →</button></div></div></section>
-<section id="page-gacha" hidden><div class="card"><h2>🎰 ガチャ</h2><div class="tile"><b>☁️ 公開ガチャ一覧（読み込み専用）</b><p id="public-gacha-status" class="muted" role="status">読み込み待ち</p><div id="public-gacha-list" class="grid"></div><p><button id="reload-public-gacha" type="button">🔄 公開データを再読み込み</button></p></div><p class="muted">テスト専用の仮キャラクターで抽選できます。実際のガチャ設定・コイン・図鑑には影響しません。</p><div class="grid"><div class="pet">🐱<b>通常</b></div><div class="pet">🌟<b>ゴールデン</b></div><div class="pet">🌈<b>レインボー</b></div><div class="pet">✨<b>シャイニー</b></div></div><p class="muted">※テスト確率：ゴールデン10%、レインボー2%、シャイニー5%（独立抽選）。実際の確率ではありません。</p><button id="demo-roll" type="button" class="primary">🎲 テストガチャを引く（無料）</button><p id="demo-result" class="draw-result" role="status" aria-live="polite">結果はここに表示されます。</p><p class="muted">この抽選結果は保存されません。ページを更新すると消えます。</p></div></section>
+<section id="page-gacha" hidden><div class="card"><h2>🎰 ガチャ</h2><div class="tile"><b>☁️ 公開ガチャ一覧（読み込み専用）</b><p id="public-gacha-status" class="muted" role="status">読み込み待ち</p><div id="public-gacha-list" class="grid"></div><p><label for="gacha-api-url" class="muted">GAS WebアプリURL（/execまで）</label><input id="gacha-api-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" style="display:block;width:100%;padding:11px;margin:10px 0;background:#0a142a;color:white;border:1px solid #4c6794;border-radius:9px"><button id="reload-public-gacha" type="button">🔄 公開データを再読み込み</button></p></div><p class="muted">テスト専用の仮キャラクターで抽選できます。実際のガチャ設定・コイン・図鑑には影響しません。</p><div class="grid"><div class="pet">🐱<b>通常</b></div><div class="pet">🌟<b>ゴールデン</b></div><div class="pet">🌈<b>レインボー</b></div><div class="pet">✨<b>シャイニー</b></div></div><p class="muted">※テスト確率：ゴールデン10%、レインボー2%、シャイニー5%（独立抽選）。実際の確率ではありません。</p><button id="demo-roll" type="button" class="primary">🎲 テストガチャを引く（無料）</button><p id="demo-result" class="draw-result" role="status" aria-live="polite">結果はここに表示されます。</p><p class="muted">この抽選結果は保存されません。ページを更新すると消えます。</p></div></section>
 <section id="page-profile" hidden><div class="card"><h2>👤 プロフィール</h2><div class="profile"><div class="avatar">👤</div><div><b>Discord未ログイン</b><p class="muted">本人確認後にコイン・称号・図鑑を読み込む予定です。</p></div></div><div class="grid"><div class="tile">💰 コイン<br><strong>--</strong></div><div class="tile">🏆 称号<br><strong>--</strong></div><div class="tile">📚 図鑑<br><strong>--</strong></div></div><p><button disabled>Discordでログイン（接続待ち）</button></p></div></section>
 <section id="page-news" hidden><div class="card"><h2>📢 お知らせ</h2><div class="tile"><b>🔧 デザイン復元テスト</b><p class="muted">これは表示確認用のサンプルです。実際のお知らせはまだ同期していません。</p></div></div></section>
 </main><footer>TANKGAMES COMMUNITY · 公開プレビュー · 秘密情報をHTMLに置かないでください</footer>
@@ -39,28 +39,40 @@ rollButton.addEventListener('click',()=>{
  result.textContent=`🎉 ${pet} / ${form}${shiny?' ＋ ✨ シャイニー':''} （テスト結果）`;
 });
 
-// STEP 4: Read-only, same-origin public JSON. Never fetch private account data.
+// STEP 5: Public JSONP only; no tokens, writes, or personal information.
 const publicStatus=document.getElementById('public-gacha-status');
 const publicList=document.getElementById('public-gacha-list');
-async function loadPublicGacha(){
- publicStatus.textContent='公開ガチャデータを読み込み中...';publicList.replaceChildren();
- try{
-  const response=await fetch('./public-gacha.json?ts='+Date.now(),{cache:'no-store'});
-  if(!response.ok)throw Error('HTTP '+response.status);
-  const data=await response.json();
-  if(!data || data.schemaVersion!==1 || !Array.isArray(data.banners))throw Error('JSONの形式が違います');
-  const banners=data.banners.filter(x=>x&&x.published===true).slice(0,30);
-  for(const banner of banners){
-   if(typeof banner.name!=='string'||!Array.isArray(banner.characters))continue;
-   const tile=document.createElement('article');tile.className='tile';
-   const title=document.createElement('b');title.textContent='🎰 '+banner.name.slice(0,100);
-   const info=document.createElement('p');info.className='muted';
-   info.textContent=banner.characters.slice(0,20).filter(x=>x&&typeof x.name==='string').map(x=>x.name.slice(0,50)).join(' ・ ')||'キャラクター情報なし';
-   tile.append(title,info);publicList.append(tile);
+const apiInput=document.getElementById('gacha-api-url');
+function loadPublicGacha(){
+ const base=apiInput.value.trim();
+ if(!/^https:\/\/script\.google\.com\/macros\/s\/[^?#]+\/exec\/?$/.test(base)){
+  publicStatus.textContent='GASの正しい /exec URLを入力してください。';return;
+ }
+ publicStatus.textContent='公開ガチャを取得中...';publicList.replaceChildren();
+ const cb='tgPublicGachaCb_'+Date.now()+'_'+Math.floor(Math.random()*100000);
+ let script=document.createElement('script');let done=false;
+ const timer=setTimeout(()=>finish('通信がタイムアウトしました'),12000);
+ function cleanup(){clearTimeout(timer);delete window[cb];script.remove();}
+ function finish(error,data){if(done)return;done=true;cleanup();
+  if(error){publicStatus.textContent=error;return;}
+  if(!data||data.success!==true||data.schemaVersion!==1||!Array.isArray(data.banners)){
+   publicStatus.textContent='APIの形式が違います。GASの追加コードを確認してください。';return;
   }
-  publicStatus.textContent=`公開ガチャ ${publicList.childElementCount} 件を表示中（読み込み専用）`;
- }catch(err){publicStatus.textContent='公開ガチャを読み込めません: '+err.message+'。public-gacha.json の配置を確認してください。';}
+  data.banners.filter(b=>b&&b.published===true).slice(0,30).forEach(b=>{
+   if(typeof b.name!=='string'||!Array.isArray(b.characters))return;
+   const tile=document.createElement('article');tile.className='tile';
+   const title=document.createElement('b');title.textContent='🎰 '+b.name.slice(0,120);
+   const info=document.createElement('p');info.className='muted';
+   info.textContent=b.characters.filter(c=>c&&typeof c.name==='string').slice(0,20).map(c=>c.name.slice(0,100)).join(' ・ ')||'キャラクター情報なし';
+   tile.append(title,info);publicList.append(tile);
+  });
+  publicStatus.textContent='公開ガチャ '+publicList.childElementCount+' 件（読み込み専用）';
+ }
+ window[cb]=data=>finish(null,data);
+ script.onerror=()=>finish('通信に失敗しました。デプロイと公開権限を確認してください。');
+ script.src=base+'?action=public_gacha&callback='+encodeURIComponent(cb);
+ document.head.append(script);
 }
 document.getElementById('reload-public-gacha').addEventListener('click',loadPublicGacha);
-loadPublicGacha();
+publicStatus.textContent='GAS URLを入力し「公開データを再読み込み」を押してください。';
 </script></body></html>
